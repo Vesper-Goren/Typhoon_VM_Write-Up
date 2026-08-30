@@ -1,0 +1,24 @@
+Dizin taraması yaptığımızda /mongoadmin adında bir dizin olduğunu tespit etmiştik. Bu tespitten yola çıkarak öncelikle bir araştırma yapmamız gerekiyor.
+msfconsole üzerinde arama yaptığımda şu sonuçla karşılaştım:
+
+
+Matching Modules
+================
+
+   #  Full Name                                Disclosure Date  Rank       Check  Name
+   -  ---------                                ---------------  ----       -----  ----
+   0  exploit/multi/http/phpmoadmin_exec       2015-03-03       excellent  Yes    PHPMoAdmin 1.1.2 Remote Code Execution
+
+
+Interact with a module by name or index. For example info 0, use 0 or use exploit/multi/http/phpmoadmin_exec
+
+Karşımıza ilgili zafiyete ait bir adet modül çıkıyor. Bu modülü detaylandırdığımızda şu bilgilere ulaşıyoruz:
+
+
+phpMoAdmin Zafiyeti (CVE-2015-2208):
+Bu zafiyet, dışarıdan gelen verinin herhangi bir güvenlik süzgecinden geçirilmeden doğrudan işlenmesi nedeniyle ortaya çıkan, Kimlik Doğrulaması Gerektirmeyen
+Uzaktan Komut Çalıştırma (Unauthenticated RCE) açığıdır.
+
+
+Son aşamada, msfconsole üzerinden use 0 komutunu girerek ilgili modülü seçiyoruz. RHOSTS ve TARGETURI parametrelerini hedef sisteme göre yapılandırdıktan sonra
+run komutunu çalıştırarak shell erişimini başarıyla elde ediyoruz.
