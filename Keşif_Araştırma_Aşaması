@@ -1,0 +1,45 @@
+ilk başta nmap taramalarıyla sistemi tarayacaz 
+
+ilk kullandığım komut nmap -sV <ip> oldu sonuç;
+
+PORT     STATE SERVICE     VERSION
+21/tcp   open  ftp         vsftpd 3.0.2
+22/tcp   open  ssh         OpenSSH 6.6.1p1 Ubuntu 2ubuntu2 (Ubuntu Linux; protocol 2.0)
+25/tcp   open  smtp        Postfix smtpd
+53/tcp   open  domain      ISC BIND 9.9.5-3 (Ubuntu Linux)
+80/tcp   open  http        Apache httpd 2.4.7 ((Ubuntu))
+110/tcp  open  pop3        Dovecot pop3d
+111/tcp  open  rpcbind     2-4 (RPC #100000)
+139/tcp  open  netbios-ssn Samba smbd 3.X - 4.X (workgroup: WORKGROUP)
+143/tcp  open  imap        Dovecot imapd (Ubuntu)
+445/tcp  open  netbios-ssn Samba smbd 3.X - 4.X (workgroup: WORKGROUP)
+631/tcp  open  ipp         CUPS 1.7
+993/tcp  open  ssl/imap    Dovecot imapd (Ubuntu)
+995/tcp  open  ssl/pop3    Dovecot pop3d
+2049/tcp open  nfs         2-4 (RPC #100003)
+3306/tcp open  mysql       MySQL (unauthorized)
+5432/tcp open  postgresql  PostgreSQL DB 9.3.3 - 9.3.5
+8080/tcp open  http        Apache Tomcat/Coyote JSP engine 1.1
+
+bu şekilde oldu nmap komutumu biraz daha genişletiyorum nmap -sV -v <ip> --top-ports=5000 komutu ile en popüler 5000 portu tarayarak açık portları doğruluyorum
+
+Discovered open port 110/tcp on 4
+Discovered open port 139/tcp on 
+Discovered open port 111/tcp on 
+Discovered open port 995/tcp on 
+Discovered open port 53/tcp on 
+Discovered open port 8080/tcp on 
+Discovered open port 993/tcp on 
+Discovered open port 445/tcp on 
+Discovered open port 25/tcp on 
+Discovered open port 21/tcp on 
+Discovered open port 143/tcp on 
+Discovered open port 22/tcp on 
+Discovered open port 80/tcp on 
+Discovered open port 3306/tcp on 
+Discovered open port 2049/tcp on 
+Discovered open port 27017/tcp on 
+Discovered open port 631/tcp on 
+Discovered open port 5432/tcp on 
+
+bu şekilde sonuç aldık genel olarak aynı portlar makinada port port ilerleyerek devam edeceğim 
