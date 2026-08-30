@@ -1,0 +1,10 @@
+ilk olarak Typhoon vm i https://drive.usercontent.google.com/download?id=1fPGBGcmCgvoAejVUGtb-0PqGYnEDcdeB&export=download&authuser=0 bu linkten indiriyoruz 2,4GB 
+sonrasında ova dosyasını çift tıklayarak açıyoruz bu sayede kendisi otomatik içeri -import ediyor 
+
+kurulduktan sonra açııyoruz username ve password kısmına 
+
+usernmae --> typhoon
+password --> 789456123
+
+bu bilgileri giriyoruz ve sistemimize erişiyoruz bunun yerine ekranın küçük olması ve mause imleç sorunlarından dolayı kendi vm makinanızda ssh typhoon@eth0<ip> yazarak
+bağlantı sağlayabilirsiniz şifre yine 789456123 dir 
