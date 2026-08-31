@@ -1,0 +1,31 @@
+Lotus CMS
+
+Lotus CMS, kullanıcıların hangi sayfayı görmek istediğini URL'deki page parametresi ile belirler (Örneğin: index.php?system=Index&page=hakkimizda).
+Yönlendirme fonksiyonu, kullanıcıdan gelen bu page değerini alır ve doğrudan eval() fonksiyonunun içine koyar. Buradaki asıl zafiyet, verinin bu fonksiyona aktarılması değil;
+eval() fonksiyonunun içine konulan girdiyi basit bir metin (string) değeri olarak değil, doğrudan çalıştırılabilir bir PHP kodu olarak yorumlamasıdır.
+
+Saldırgan ise bu parametreye zararlı bir payload yerleştirip HTTP isteği ile göndererek hedef sunucuya erişim (shell) sağlar.
+
+Şimdi terminale msfconsole yazarak search cms komutunu çalıştırıyoruz:
+
+68 exploit/multi/http/lcms_php_exec  2011-03-03  excellent  Yes  LotusCMS 3.0 eval() Remote Command Execution
+
+Bu modülü use 68 komutuyla seçiyoruz. TARGETURI ve RHOSTS ayarlarını yaptıktan sonra exploit komutunu çalıştırarak shell oturumunu elde ediyoruz.
+
+
+
+Drupal ile Lotus CMS Arasındaki Farklar
+
+Aslında Drupal çok daha profesyonel bir sistemdir ancak her ikisinin de temel felsefesi (İçerik Yönetim Sistemi olmaları) aynıdır. Aralarındaki temel farklar şu şekildedir:
+
+    Geliştirme Amacı: Drupal; kurumsal siteler, devlet portalları ve karmaşık veri yapıları için geliştirilmiştir.
+                      Lotus CMS ise; küçük bloglar, hızlı/geçici kurulumlar ve basit tanıtım siteleri için kullanılır.
+
+    Veritabanı Mimarisi: Drupal; MySQL, PostgreSQL gibi veritabanlarına tam erişim sağlar ve bu sistemlere bağımlı çalışır. 
+                        Lotus CMS'in ise veritabanı gereksinimi ve yetkisi minimum seviyededir.
+
+    Güncel Durum: Drupal; aktif olarak güncellenir ve dünya çapında geniş bir geliştirici topluluğuna sahiptir. 
+                  Lotus CMS ise terk edilmiştir (abandoned) ve herhangi bir güvenlik güncellemesi almamaktadır.
+
+    Güvenlik Mimarisi: Drupal'ın kendi güvenlik ekibi bulunur ve kodları sıkı bir denetimden geçer. 
+                      Lotus CMS'te ise kodlama standartları çok düşüktür ve girdi filtreleme mekanizmaları (eval() kullanımı gibi) eksiktir.
