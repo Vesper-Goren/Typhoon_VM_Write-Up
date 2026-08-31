@@ -1,0 +1,47 @@
+Drupal'ı keşfetmek için öncelikle bir dizin taraması yapmamız gerekiyor; bunun için dirb aracını kullanacağım.
+
+
+---- Entering directory: http://192.168.1.72/drupal/ ----
+
+
+Dizin tespit edildikten sonra Drupal'ın ne olduğunu araştırıyorum:
+
+Drupal Nedir?
+
+Drupal, PHP diliyle yazılmış, açık kaynak kodlu ve ücretsiz bir İçerik Yönetim Sistemidir (CMS). Temel amacı, karmaşık web sitelerini ve dijital uygulamaları sıfırdan kodlamaya gerek kalmadan inşa etmek ve yönetmektir.
+
+Drupal'ın temel avantajları:
+
+    Binlerce eklenti (modül) sayesinde sitenin işlevselliği artırılabilir.
+
+    Kullanıcılara çok ince detaylı rol atamaları yaparak yetki ve izinleri kontrol eder.
+
+    Büyük veritabanlarını yönetmek için özel önbellekleme (caching) sistemlerine sahiptir.
+
+
+
+Bilinen Kritik Zafiyetler
+
+    Drupalgeddon (CVE-2014-3704): SQL Injection (SQLi) zafiyeti. Parametrelerin doğru filtrelenmemesi nedeniyle kimlik doğrulama atlatılarak RCE (Uzaktan Kod Çalıştırma) elde edilir.
+
+    Drupalgeddon 2 (CVE-2018-7600): Form API'sindeki bir girdi doğrulama eksikliği sayesinde, saldırganların sunucuda doğrudan işletim sistemi komutları çalıştırmasına izin veren kritik bir RCE zafiyetidir.
+
+
+Sömürü (Exploitation) Aşaması
+
+Keşiften sonra msfconsole başlatılarak search drupal komutu çalıştırılır.
+
+
+1  exploit/unix/webapp/drupal_drupalgeddon2  2018-03-28  excellent  Yes  Drupal Drupalgeddon 2 Forms API Property Injection
+
+
+İlgili modülü use 1 komutuyla seçip, TARGETURI ve RHOSTS ayarlarını yapılandırdıktan sonra exploit komutuyla saldırıyı başlatıyor ve shell oturumu alıyoruz.
+
+
+
+Arka Planda Neler Oldu?
+
+Drupal, formlarını oluştururken kendi Form API'sini kullanır. Form elemanlarının nasıl işleneceğini ve ekrana nasıl yansıtılacağını belirlemek için # işaretiyle başlayan parametreler tanımlar.
+
+Saldırının başarılı olmasını sağlayan temel sıkıntı, Form API'nin kullanıcıdan gelen bu # parametrelerini filtrelememesidir. Bu güvenlik eksikliği sayesinde, girdi alanlarına doğrudan zararlı PHP kodları
+gönderilerek sistem üzerinde komut çalıştırma yetkisi (RCE) elde edilir ve bağlantı (shell) sağlanır.
